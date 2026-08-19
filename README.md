@@ -1,16 +1,13 @@
 # Ghost — ESP32 WiFi Toolkit
 
-A collection of custom ESP32 firmware modules for WiFi research and security testing, built with ESP-IDF.
-
-Each module is a standalone ESP-IDF project with its own build system, Python controller, and documentation.
-
----
+Custom ESP32 firmware for WiFi research and security testing, built with ESP-IDF.
+Currently includes a WiFi access point scanner, with more modules planned.
 
 ## Modules
 
 | Folder | Description |
 |---|---|
-| [`ap-scanner/`](ap-scanner/) | Scan nearby WiFi access points over UART |
+| `ap-scanner/` | Scan nearby WiFi access points over UART |
 
 ---
 
