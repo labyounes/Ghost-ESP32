@@ -1,6 +1,6 @@
 # Ghost — Custom ESP32 WiFi Scanner Firmware
 
-A custom ESP32 firmware for WiFi network scanning built from scratch using ESP-IDF. Communicates over UART using a simple text-based protocol.
+A custom ESP32 firmware for WiFi network scanning built from scratch using ESP-IDF. Prints scan results over USB and accepts text commands on UART2.
 
 ---
 
@@ -78,45 +78,33 @@ Press **Strg+]** to exit the monitor.
 
 ## Testing via Python
 
-Create a `Scan.py` file in the project folder:
+`Scan.py` reads the automatic scan that runs at boot. Close the monitor first — only one program can use the COM port at a time.
 
-```python
-import serial
-import time
-
-s = serial.Serial('COM3', 115200, timeout=10)
-
-print("Waiting for boot...")
-while True:
-    line = s.readline().decode('latin-1').strip()
-    print(line)
-    if 'Ghost ready' in line:
-        print("Ghost is ready! Sending command...")
-        break
-
-time.sleep(1)
-s.write(b'CMD:SCAN_AP\n')
-print("Command sent!")
-
-start = time.time()
-while time.time() - start < 15:
-    line = s.readline().decode('latin-1').strip()
-    if line:
-        print(line)
-
-s.close()
-```
-
-Run it:
 ```cmd
+pip install pyserial
 python Scan.py
 ```
 
-![Python test output](Scan_py.png)
+Example output (network names replaced):
+
+```
+Ghost ready.
+SCAN:START
+Found 14 networks
+AP:HomeNetwork,-42,4
+AP:Neighbor-1,-44,1
+AP:Neighbor-2,-52,6
+...
+SCAN:DONE
+```
+
+To scan again, press **EN/RST** or rerun the script.
 
 ---
 
 ## UART Protocol
+
+Commands are only read on **UART2** (GPIO16 = RX, GPIO17 = TX, 115200 baud), not over USB.
 
 | Command        | Description               |
 |----------------|---------------------------|
@@ -124,11 +112,11 @@ python Scan.py
 
 | Response          | Description        |
 |-------------------|--------------------|
-| `GHOST:READY`     | Firmware booted    |
+| `GHOST:READY`     | Firmware booted (UART2 only) |
 | `SCAN:START`      | Scan started       |
 | `AP:SSID,RSSI,CH` | Network found      |
 | `SCAN:DONE`       | Scan complete      |
-| `ERR:UNKNOWN`     | Unknown command    |
+| `ERR:UNKNOWN`     | Unknown command (UART2 only) |
 
 
 ## Roadmap
