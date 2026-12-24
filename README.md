@@ -19,16 +19,20 @@ NodeMCU ESP32-WROOM-32 (38-pin)
 
 ## Communication
 
-All modules communicate over **USB** — no external wiring needed. The NodeMCU has a built-in USB-to-UART chip (CP2102) that handles the connection transparently. Just plug in the USB cable and run the Python script.
+Scan results arrive over **USB** — no external wiring needed. The NodeMCU has a built-in USB-to-UART chip (CP2102) that handles the connection transparently. Just plug in the USB cable and run the Python script.
 
-> **Note for extension:** The physical UART pins are not used in any current module. However if you plan to extend this project to work with external hardware (e.g. Flipper Zero), here is the relevant config to avoid confusion:
+The firmware uses two separate UARTs:
+
+| Port | Pins | Used for |
+|---|---|---|
+| UART0 | TX0 / RX0, also wired to USB | Scan results (`printf`), output only |
+| UART2 | GPIO17 (TX) / GPIO16 (RX) | Scan results and incoming commands |
+
+Both run at 115200 baud.
+
+> **Note for extension:** To control Ghost from external hardware (e.g. Flipper Zero), connect it to **GPIO16/GPIO17** and share GND. Commands sent over USB or RX0 are ignored, because the firmware only reads commands from UART2.
 >
-> ```
-> Firmware config: UART2 — GPIO17 (TX), GPIO16 (RX)
-> Tested on:       TX0 / RX0 physical pins (NodeMCU ESP32-WROOM-32)
-> Baud rate:       115200
-> ```
-> On the NodeMCU ESP32-WROOM-32, UART2 responded on the TX0 and RX0 physical pins of the board — not on the GPIO16/GPIO17 pins directly. Check your board's datasheet if using a different ESP32 variant.
+> Tested on: UART0 over USB (NodeMCU ESP32-WROOM-32). The UART2 command path has not been verified on hardware yet.
 
 ---
 
