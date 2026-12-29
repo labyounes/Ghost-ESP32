@@ -3,6 +3,8 @@
 Custom ESP32 firmware for WiFi research and security testing, built with ESP-IDF.
 Currently includes a WiFi access point scanner, with more modules planned.
 
+Step by step tutorial for the scanner, with all the code explained: [embeddedhubdiy.com](https://embeddedhubdiy.com/blog/ghost-esp32-wifi-scanner/)
+
 ## Modules
 
 | Folder | Description |
